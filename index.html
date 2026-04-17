@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sync Data</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <h2>Sync MySQL → Google Sheets</h2>
+  <button onclick="syncData()">RUN SYNC</button>
+
+  <p id="status"></p>
+
+  <script>
+    function syncData() {
+      document.getElementById("status").innerText = "Processing...";
+
+      fetch("https://your-server.com/sync")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("status").innerText = "✅ Success";
+        })
+        .catch(err => {
+          document.getElementById("status").innerText = "❌ Failed";
+        });
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>
